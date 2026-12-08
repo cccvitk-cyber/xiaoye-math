@@ -245,3 +245,6 @@ header{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+/* 雙語輔助：案件的英文說明 */
+.en{margin:8px 0 0;padding-left:2px;color:#9fb3cd;font-size:13px;line-height:1.65;letter-spacing:.1px}
+.en::before{content:'EN  ';color:#6f88a8;font-weight:700;font-size:11px;letter-spacing:1px}

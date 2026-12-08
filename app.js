@@ -89,6 +89,10 @@ function renderScene() {
   $('#sceneMeta').innerHTML = `<span class="pill">${c.grade}</span><span class="pill">${c.concept}</span>`;
   $('#intro').textContent = c.intro;
   $('#task').textContent = '任務：' + c.task;
+  let enEl = document.getElementById('taskEn');
+  if (!enEl) { enEl = document.createElement('p'); enEl.id = 'taskEn'; enEl.className = 'en'; $('#task').after(enEl); }
+  enEl.textContent = c.en || '';
+  enEl.style.display = c.en ? '' : 'none';
   const stage = $('#stage');
   stage.innerHTML = '';
 
