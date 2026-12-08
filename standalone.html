@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數學偵探事務所｜用解謎學會生活裡的數學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════
+   數學偵探事務所 — 樣式
+   ══════════════════════════════════════════════ */
+:root{
+  --bg:#0a1020;
+  --panel:#141f38;
+  --panel2:#1c2b4a;
+  --line:#2a3d63;
+  --ink:#e9effc;
+  --muted:#8ea4c9;
+  --gold:#f5b942;
+  --gold-d:#c98f1a;
+  --ok:#2fd08a;
+  --bad:#ff6b81;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, #1a2f5c 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #12345a 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 22px 40px}
+
+/* ── 頂部 ── */
+header{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
+.logo{
+  width:52px;height:52px;border-radius:15px;flex:none;
+  background:linear-gradient(145deg,#f5b942,#e08a1e);
+  display:grid;place-items:center;font-size:26px;
+  box-shadow:0 8px 22px rgba(245,185,66,.35);
+}
+.brand h1{margin:0;font-size:21px;letter-spacing:.5px}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.spacer{flex:1}
+.rank{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.3);
+  padding:8px 14px;border-radius:999px;font-size:13px;color:var(--gold);
+}
+.progress{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:right}
+
+/* ── 版面 ── */
+.grid{display:grid;grid-template-columns:210px minmax(0,1fr) 300px;gap:16px;align-items:start}
+
+/* 案件列 */
+.caselist{display:flex;flex-direction:column;gap:10px}
+.case-tab{
+  text-align:left;width:100%;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:13px 14px;color:var(--ink);
+  font-family:inherit;font-size:14px;
+  transition:.18s;position:relative;overflow:hidden;
+}
+.case-tab:hover{border-color:#3f5b8f;transform:translateY(-1px)}
+.case-tab[aria-selected="true"]{
+  border-color:var(--tabc,#f5b942);
+  background:linear-gradient(160deg,rgba(245,185,66,.14),var(--panel));
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.case-tab[aria-selected="true"]::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tabc,#f5b942);
+}
+.case-tab .ct-top{display:flex;align-items:center;gap:8px;font-weight:600}
+.case-tab .ct-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+.case-tab .done{position:absolute;right:12px;top:12px;font-size:13px;color:var(--ok)}
+
+/* 場景卡 */
+.scene{
+  background:linear-gradient(180deg,var(--panel),#101a30);
+  border:1px solid var(--line);border-radius:18px;padding:20px;
+  box-shadow:var(--shadow);min-height:520px;
+}
+.scene-head{display:flex;align-items:flex-start;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:14px}
+.scene-emoji{font-size:38px;line-height:1}
+.scene-head h2{margin:0;font-size:19px}
+.scene-head .meta{font-size:12px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+.intro{margin:16px 0 0;line-height:1.85;font-size:14.5px;color:#cdd9f0}
+.task{
+  margin-top:14px;padding:12px 14px;border-radius:12px;
+  background:rgba(245,185,66,.08);border-left:3px solid var(--gold);
+  font-size:13.5px;color:#f3dfb0;
+}
+.stage{margin-top:18px}
+.card-scene{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;border:1px dashed var(--line);border-radius:16px;background:var(--panel2)}
+.card-scene .cs-emoji{font-size:56px;line-height:1}
+.card-scene .cs-concept{font-size:14px;color:var(--accent);font-weight:700}
+.card-scene .cs-line{font-size:12.5px;color:var(--muted)}
+
+/* 購物車 */
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.goods{display:flex;flex-direction:column;gap:9px}
+.good{
+  display:flex;align-items:center;gap:11px;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;font-family:inherit;font-size:14px;color:var(--ink);
+  transition:.15s;text-align:left;
+}
+.good:hover{border-color:#46639c}
+.good[data-in="1"]{border-color:var(--ok);background:rgba(47,208,138,.1)}
+.good .ge{font-size:22px}
+.good .gp{margin-left:auto;color:var(--gold);font-weight:600}
+.cart{
+  background:#0e1830;border:1px solid var(--line);border-radius:12px;padding:14px;
+  display:flex;flex-direction:column;gap:8px;min-height:150px;
+}
+.cart .row{display:flex;justify-content:space-between;font-size:13.5px;color:#c3d2ee}
+.cart .row b{color:var(--gold)}
+.cart .empty{color:var(--muted);font-size:13px;text-align:center;margin:auto}
+.cart .total{border-top:1px dashed var(--line);padding-top:9px;margin-top:auto;font-size:15px;color:var(--ink);display:flex;justify-content:space-between}
+
+/* 蛋糕 */
+.cakes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+.cake{text-align:center}
+.cake svg{filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.cake span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:460px;margin:14px auto 0}
+.opt{
+  padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:15px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--ink);transition:.15s;
+}
+.opt:hover{border-color:#46639c;transform:translateY(-1px)}
+.opt[data-sel="1"]{border-color:var(--gold);background:rgba(245,185,66,.12)}
+.opt[data-ok="1"]{border-color:var(--ok);background:rgba(47,208,138,.14)}
+.opt[data-bad="1"]{border-color:var(--bad);background:rgba(255,107,129,.12)}
+
+/* 輸入 */
+.askbox{margin-top:18px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.askbox .q{font-size:15px;margin-bottom:11px}
+.askrow{display:flex;gap:10px;align-items:center}
+.askrow input{
+  flex:1;min-width:0;background:#0b1526;border:1px solid #33507f;color:var(--ink);
+  border-radius:10px;padding:12px 14px;font-size:16px;font-family:inherit;outline:none;
+}
+.askrow input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.18)}
+.askrow .unit{color:var(--muted);font-size:13.5px}
+.btn{
+  border:0;border-radius:10px;padding:12px 20px;font-family:inherit;font-size:14.5px;
+  cursor:pointer;font-weight:600;transition:.15s;white-space:nowrap;
+}
+.btn.primary{background:linear-gradient(160deg,#f5b942,#e08a1e);color:#26190a}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:#46639c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+.feedback{margin-top:14px;border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.75;display:none}
+.feedback.show{display:block;animation:pop .25s ease}
+.feedback.ok{background:rgba(47,208,138,.1);border:1px solid rgba(47,208,138,.4);color:#b7f5d8}
+.feedback.bad{background:rgba(255,107,129,.09);border:1px solid rgba(255,107,129,.38);color:#ffd0d7}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* AI 助手 */
+.assist{
+  background:linear-gradient(180deg,var(--panel),#101a30);
+  border:1px solid var(--line);border-radius:18px;padding:16px;
+  box-shadow:var(--shadow);position:sticky;top:20px;
+}
+.assist-head{display:flex;align-items:center;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:12px}
+.avatar{
+  width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(145deg,#3b82f6,#1d4ed8);box-shadow:0 6px 16px rgba(59,130,246,.35);
+}
+.assist-head b{font-size:14.5px}
+.assist-head span{font-size:11.5px;color:var(--muted)}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:330px;overflow:auto;padding-right:2px}
+.msg{font-size:13.5px;line-height:1.7;padding:10px 12px;border-radius:12px;max-width:95%}
+.msg.ai{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.4);border-bottom-right-radius:4px}
+.hintbtn{margin-top:12px;width:100%}
+.notebook{
+  margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:12.5px;color:var(--muted);
+}
+.notebook b{color:var(--ink);font-size:13px}
+.nbrow{display:flex;justify-content:space-between;margin-top:7px}
+.nbrow .v{color:var(--gold)}
+.nbtitle{font-size:11px;color:#a8b6cf;letter-spacing:1px;margin-top:12px;padding-top:8px;border-top:1px dashed var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#c7d5ef}
+.tag.weak{background:rgba(255,107,129,.12);border-color:rgba(255,107,129,.4);color:#ffc2cb}
+
+/* 完成卡 */
+.solved{
+  margin-top:16px;border-radius:14px;padding:16px;
+  background:linear-gradient(160deg,rgba(47,208,138,.12),rgba(47,208,138,.03));
+  border:1px solid rgba(47,208,138,.4);display:none;
+}
+.solved.show{display:block;animation:pop .3s ease}
+.solved h3{margin:0 0 8px;font-size:16px;color:#a9f3cf}
+.solved p{margin:0;font-size:13.5px;color:#c8ecd9;line-height:1.7}
+.solved .next{margin-top:12px}
+
+/* 結算 */
+.wrap.done .scene{filter:blur(0)}
+
+@media (max-width:980px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .assist{position:static;order:3}
+  .caselist{flex-direction:row;overflow-x:auto;padding-bottom:6px;min-width:0;max-width:100%}
+  .case-tab{min-width:170px;flex:0 0 auto}
+  .scene{min-height:0;min-width:0}
+  .shop{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:14px}
+  .options{grid-template-columns:1fr}
+  .brand h1{font-size:17px}
+  .caselist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;padding-bottom:0}
+  .case-tab{min-width:0;padding:10px 8px;border-radius:12px}
+  .case-tab .ct-top{font-size:12px;gap:4px}
+  .case-tab .ct-sub{font-size:10px;margin-top:2px}
+  .scene{padding:14px}
+  .cart{min-height:110px}
+}
+
+/* ── 無障礙：鍵盤焦點與閱讀輔助 ── */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+  border-radius:10px;
+}
+.opt:focus-visible,
+.case-tab:focus-visible,
+.btn:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+  box-shadow:0 0 0 6px rgba(245,185,66,.16);
+}
+.opt[aria-checked="true"]{
+  border-color:var(--gold);
+  background:rgba(245,185,66,.12);
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">🔍</div>
+    <div class="brand">
+      <h1>數學偵探事務所</h1>
+      <p>用解謎，學會生活裡的數學素養</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="rank" id="rank">🔍 見習偵探</div>
+  </header>
+
+  <div class="grid">
+
+    <!-- 案件列 -->
+    <nav class="caselist" id="caseList" aria-label="案件列表"></nav>
+
+    <!-- 場景 -->
+    <main class="scene" id="scene" aria-labelledby="sceneTitle" tabindex="-1">
+      <div class="scene-head">
+        <div class="scene-emoji" id="sceneEmoji">🌮</div>
+        <div>
+          <h2 id="sceneTitle">夜市找錢案</h2>
+          <div class="meta" id="sceneMeta"></div>
+        </div>
+      </div>
+      <p class="intro" id="intro"></p>
+      <div class="task" id="task"></div>
+      <div id="stage"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="assertive" aria-atomic="true"></div>
+      <div class="solved" id="solved"></div>
+    </main>
+
+    <!-- AI 助手 -->
+    <aside class="assist">
+      <div class="assist-head">
+        <div class="avatar">🦉</div>
+        <div>
+          <b>阿數</b><br>
+          <span>AI 助手．只給線索，不給答案</span>
+        </div>
+      </div>
+      <div class="chat" id="chat" role="log" aria-live="polite" aria-label="阿數對話紀錄"></div>
+      <button class="btn ghost hintbtn" id="hintBtn" aria-label="給我一點線索">💡 給我一點線索</button>
+      <div class="notebook" id="notebook" aria-live="polite" aria-label="偵探筆記"></div>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   數學偵探事務所 Math Detective Bureau — 資料層
+   三個生活情境案件，對應國小高年級～國中七年級的數學素養
+   ══════════════════════════════════════════════ */
+
+const CASES = [
+  {
+    id: 'change',
+    tab: '夜市找錢',
+    name: '夜市找錢案',
+    emoji: '🌮',
+    grade: '國小 5 年級',
+    concept: '小數的加減',
+    color: '#f59e0b',
+    intro: '週五晚上，爸爸給你 200 元去夜市買晚餐。清單上有三樣東西——你得自己算清楚，才不會被老闆多收錢。',
+    task: '買齊三樣，並算出老闆該找你多少錢。',
+    items: [
+      { name: '雞排', price: 65, emoji: '🍗' },
+      { name: '珍奶', price: 45, emoji: '🧋' },
+      { name: '地瓜球', price: 35, emoji: '🍡' }
+    ],
+    budget: 200,
+    ask: '你付了 200 元，老闆應該找你多少錢？',
+    answer: 55,
+    unit: '元',
+    hints: [
+      '先把三樣東西的價錢加起來，看看總共花了多少。',
+      '找零 = 你付的錢 − 總共花的錢。',
+      '200 − 145 = ？'
+    ],
+    diagnose(mine, ctx) {
+      const total = ctx.total;
+      if (mine === total) return '你算的是「總共花了多少」（145 元）。題目問的是「要找多少錢」，是付出去的錢減掉花掉的錢。';
+      if (mine === 0) return '找零不會是 0——你付的 200 元比總價還多。';
+      if (Math.abs(mine - (this.budget + total)) < 1) return '你好像把「付的錢」和「總價」加起來了。找零要用減法。';
+      return '再檢查一次：總價是多少？200 減掉總價是多少？';
+    }
+  },
+  {
+    id: 'cake',
+    tab: '分數蛋糕',
+    name: '平分蛋糕案',
+    emoji: '🎂',
+    grade: '國小 5 年級',
+    concept: '分數的意義（等分）',
+    color: '#ec4899',
+    intro: '慶功宴上有 3 個一樣大的蛋糕，要平分給 4 個人。大家都說「一人一個」，但蛋糕只有 3 個——到底該怎麼分才公平？',
+    task: '選出每個人實際分到的量。',
+    ask: '每個人分到多少個蛋糕？',
+    options: ['3/4 個', '1/3 個', '1 又 1/4 個', '4/3 個'],
+    answer: '3/4 個',
+    hints: [
+      '先想：把「每一個蛋糕」都切成 4 等份。',
+      '每個人從每個蛋糕拿 1 份，總共拿到 3 份。',
+      '3 份，每份是 1/4 個 → 合起來是幾個？'
+    ],
+    diagnose(mine) {
+      if (mine === '4/3 個') return '你把分子分母顛倒了。分子是「拿到的份數」，分母是「一個蛋糕切成幾份」。';
+      if (mine === '1/3 個') return '「1/3」是 3 人分 1 個蛋糕。這裡是 4 個人分 3 個。';
+      if (mine === '1 又 1/4 個') return '4 個人分 3 個蛋糕，每人會少於 1 個（因為 4 個人比 3 個蛋糕多）。';
+      return '再想一次：每個人從每個蛋糕拿幾份？';
+    }
+  },
+  {
+    id: 'track',
+    tab: '操場一圈',
+    name: '操場超速案',
+    emoji: '🏃',
+    grade: '國中 7 年級',
+    concept: '周長與速率',
+    color: '#22d3ee',
+    intro: '體育課測 800 公尺，但你跑的操場是長方形——長 100 公尺、寬 60 公尺。老師說「跑 3 圈就差不多 800 了」，真的嗎？',
+    task: '算出操場一圈多長，以及你跑 3 圈時的速率。',
+    steps: [
+      { ask: '操場一圈（周長）是幾公尺？', answer: 320, unit: '公尺', hint: '長方形周長 =（長 + 寬）× 2' },
+      { ask: '跑 3 圈總共幾公尺？', answer: 960, unit: '公尺', hint: '一圈 320 公尺，3 圈就是 320 × 3' },
+      { ask: '這 960 公尺你花了 480 秒，速率是每秒幾公尺？', answer: 2, unit: '公尺/秒', hint: '速率 = 距離 ÷ 時間 = 960 ÷ 480' }
+    ],
+    hints: [
+      '先算一圈。長方形有兩條長、兩條寬。',
+      '（100 + 60）× 2 = 一圈的長度。',
+      '速率 = 距離 ÷ 時間。'
+    ]
+  },
+  {
+    id: 'bus',
+    tab: '公車時刻',
+    name: '公車遲到案',
+    emoji: '🚌',
+    grade: '國小 5 年級',
+    concept: '時間的計算',
+    color: '#a78bfa',
+    intro: '你搭 7:45 的公車去補習班，下車時看手錶是 8:20。補習班 8:30 上課——老師問你「車上坐了多久」？',
+    task: '算出這趟車一共坐了多久。',
+    ask: '這趟車總共坐了多久？（幾分鐘）',
+    answer: 35,
+    unit: '分鐘',
+    hints: [
+      '先從 7:45 算到 8:00，那是幾分鐘？',
+      '8:00 到 8:20 又是幾分鐘？',
+      '把兩段加起來。'
+    ],
+    diagnose(mine) {
+      if (mine === 75) return '你把時間當一般數字相減了（820 − 745）。8:20 不是八二十分，是「八點二十分」。';
+      if (mine === 25) return '45 分到整點還有 15 分鐘，別忘了跨過 8 點那一段。';
+      if (mine === 45) return '那是 7:45 到 8:30 的長度。題目問到「下車」的 8:20 為止。';
+      if (mine === 35) return '';
+      return '再想一次：7:45 → 8:00 幾分鐘？8:00 → 8:20 幾分鐘？';
+    }
+  },
+  {
+    id: 'tile',
+    tab: '地墊數量',
+    name: '教室鋪墊案',
+    emoji: '🧩',
+    grade: '國小 6 年級',
+    concept: '面積與小數除法',
+    color: '#34d399',
+    intro: '教室角落要鋪 12 平方公尺的軟墊。賣場的軟墊是正方形，邊長 0.5 公尺——包裝上寫「0.5 × 0.5」。',
+    task: '算算看總共要買幾塊才夠。',
+    ask: '總共要買幾塊軟墊？',
+    answer: 48,
+    unit: '塊',
+    hints: [
+      '先算「一塊」是幾平方公尺。',
+      '0.5 × 0.5 = 0.25 平方公尺。',
+      '12 ÷ 0.25 = ？'
+    ],
+    diagnose(mine) {
+      if (mine === 24) return '你用 12 ÷ 0.5 了——0.5 是「邊長」不是「面積」。一塊是 0.5 × 0.5 = 0.25 平方公尺。';
+      if (mine === 12) return '12 是「總面積」，不是「塊數」。一塊只有 0.25 平方公尺。';
+      if (mine === 6) return '12 ÷ 2 是把一塊當成 2 平方公尺了。邊長 0.5 的正方形面積是 0.25。';
+      if (mine === 48) return '';
+      return '再檢查：一塊幾平方公尺？總面積除以它。';
+    }
+  },
+  {
+    id: 'sugar',
+    tab: '飲料糖分',
+    name: '糖分標示案',
+    emoji: '🥤',
+    grade: '國中 7 年級',
+    concept: '百分率',
+    color: '#f472b6',
+    intro: '營養標示寫「糖 5%」。這瓶飲料 500 毫升，你一口氣喝完。媽媽問你「這樣喝進多少糖」？',
+    task: '算出這瓶飲料含多少公克的糖。',
+    ask: '這瓶飲料含幾公克糖？',
+    answer: 25,
+    unit: '公克',
+    hints: [
+      '5% 的意思是「每一百毫升裡有 5 公克」。',
+      '500 毫升裡面有幾個 100 毫升？',
+      '有 5 個 100，那就是 5 × 5。'
+    ],
+    diagnose(mine) {
+      if (mine === 5) return '5 是「每 100 毫升」的糖量。這瓶是 500 毫升，有 5 個 100。';
+      if (mine === 100) return '5% 不是「5 分之 100」。5% = 5 ÷ 100 = 0.05，再乘 500。';
+      if (mine === 50) return '你把 5% 當成 10% 了（500 × 10% = 50）。5% 是一百毫升裡 5 公克。';
+      if (mine === 25) return '';
+      return '再檢查：5% 是每一百毫升幾公克？這瓶有幾個一百毫升？';
+    }
+  }
+];
+
+/* AI 助手「阿數」的開場與收尾台詞 */
+const AGENT = {
+  name: '阿數',
+  intro: '我是阿數，事務所的 AI 助手。我只給線索、不給答案——因為偵探要自己推理。',
+  solved: ['漂亮，破案了！', '推理正確，這題你掌握了。', '答對了！把這個想法記進你的偵探筆記。'],
+  stuck: '卡住的時候，先問自己：題目要我求的是什麼？已知的有哪些？'
+};
+
+/* 偵探等級（依破案數） */
+const RANKS = [
+  { min: 0, name: '見習偵探', emoji: '🔍' },
+  { min: 1, name: '初級偵探', emoji: '🕵️' },
+  { min: 2, name: '資深偵探', emoji: '🎖️' },
+  { min: 3, name: '高階偵探', emoji: '🥈' },
+  { min: 4, name: '首席偵探', emoji: '🥇' },
+  { min: 5, name: '名偵探', emoji: '🏆' },
+  { min: 6, name: '傳奇偵探', emoji: '👑' }
+];
+
+</script>
+<script>
+/* ══════════════════════════════════════════════
+   數學偵探事務所 — 應用邏輯
+   ══════════════════════════════════════════════ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const state = {
+  caseId: 'change',
+  attempts: 0,
+  hintsUsed: 0,
+  startedAt: 0,
+  solved: {},          // { caseId: { attempts, hints, seconds } }
+  cart: new Set(),
+  picked: null,
+  stepIdx: 0
+};
+
+/* ── 工具 ── */
+function load() {
+  try {
+    const raw = localStorage.getItem('mathdet.v1');
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (o && o.solved) state.solved = o.solved;
+  } catch (e) { /* 壞資料就當沒有 */ }
+}
+function save() {
+  try { localStorage.setItem('mathdet.v1', JSON.stringify({ solved: state.solved })); } catch (e) {}
+}
+const cur = () => CASES.find(c => c.id === state.caseId);
+const solvedCount = () => Object.keys(state.solved).length;
+const rank = () => RANKS.slice().reverse().find(r => solvedCount() >= r.min) || RANKS[0];
+
+/* ── AI 助手 ── */
+function aiSay(text, cls = 'ai') {
+  const box = $('#chat');
+  const last = box.lastElementChild;
+  // 同一句話連按不要疊成一串
+  if (last && last.className === 'msg ' + cls && last.textContent === text) return;
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ── 渲染：案件列表 ── */
+function renderCases() {
+  const box = $('#caseList');
+  box.innerHTML = '';
+  CASES.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'case-tab';
+    b.style.setProperty('--tabc', c.color);
+    b.setAttribute('aria-selected', String(c.id === state.caseId));
+    const done = state.solved[c.id];
+    b.innerHTML = `
+      <div class="ct-top">${c.emoji} ${c.tab}</div>
+      <div class="ct-sub">${c.concept}</div>
+      ${done ? '<span class="done">✔</span>' : ''}`;
+    b.onclick = () => switchCase(c.id);
+    box.appendChild(b);
+  });
+}
+
+/* ── 切換案件 ── */
+function switchCase(id) {
+  state.caseId = id;
+  state.attempts = 0;
+  state.hintsUsed = 0;
+  state.startedAt = Date.now();
+  state.cart = new Set();
+  state.picked = null;
+  state.stepIdx = 0;
+  $('#feedback').className = 'feedback';
+  $('#solved').className = 'solved';
+  $('#chat').innerHTML = '';
+  aiSay(AGENT.intro);
+  renderCases();
+  renderScene();
+  renderNotebook();
+}
+
+/* ── 渲染場景 ── */
+function renderScene() {
+  const c = cur();
+  $('#sceneEmoji').textContent = c.emoji;
+  $('#sceneTitle').textContent = c.name;
+  $('#sceneMeta').innerHTML = `<span class="pill">${c.grade}</span><span class="pill">${c.concept}</span>`;
+  $('#intro').textContent = c.intro;
+  $('#task').textContent = '任務：' + c.task;
+  const stage = $('#stage');
+  stage.innerHTML = '';
+
+  if (c.items) stage.appendChild(buildShop());
+  else if (c.options) stage.appendChild(buildCake());
+  else if (c.steps) stage.appendChild(buildTrack());
+  else stage.appendChild(buildCard(c));
+
+  // 統一送出區
+  const acts = document.createElement('div');
+  acts.className = 'actions';
+  if (c.steps) {
+    // 逐步作答，按鈕由 step 控制
+    stage.appendChild(buildStepBox(c.steps[0]));
+  } else {
+    stage.appendChild(buildAskBox(c));
+  }
+}
+
+/* ── 案件 1：夜市找錢 ── */
+function buildShop() {
+  const c = cur();
+  const wrapEl = document.createElement('div');
+  wrapEl.className = 'stage';
+
+  const shop = document.createElement('div');
+  shop.className = 'shop';
+
+  const goods = document.createElement('div');
+  goods.className = 'goods';
+  c.items.forEach(it => {
+    const b = document.createElement('button');
+    b.className = 'good';
+    b.dataset.name = it.name;
+    b.innerHTML = `<span class="ge">${it.emoji}</span><span>${it.name}</span><span class="gp">${it.price} 元</span>`;
+    b.onclick = () => {
+      if (state.cart.has(it.name)) state.cart.delete(it.name);
+      else state.cart.add(it.name);
+      b.dataset.in = state.cart.has(it.name) ? '1' : '0';
+      renderCart();
+    };
+    goods.appendChild(b);
+  });
+
+  const cart = document.createElement('div');
+  cart.className = 'cart';
+  cart.id = 'cart';
+
+  shop.appendChild(goods);
+  shop.appendChild(cart);
+  wrapEl.appendChild(shop);
+  return wrapEl;
+}
+
+function renderCart() {
+  const c = cur();
+  const cart = $('#cart');
+  if (!cart) return;
+  const picked = c.items.filter(i => state.cart.has(i.name));
+  if (!picked.length) {
+    cart.innerHTML = '<div class="empty">點商品放進購物車</div>';
+    return;
+  }
+  const total = picked.reduce((s, i) => s + i.price, 0);
+  cart.innerHTML = picked.map(i => `<div class="row"><span>${i.name}</span><b>${i.price} 元</b></div>`).join('')
+    + `<div class="total"><span>總共</span><b>${total} 元</b></div>`;
+}
+
+/* ── 案件 2：分數蛋糕 ── */
+function cakeSVG(color) {
+  // 3 個蛋糕、每個切 4 份；每人從每個拿 1 份 → 高亮 1/4
+  const parts = [];
+  for (let k = 0; k < 3; k++) {
+    const cx = 62, cy = 62, r = 48;
+    let paths = '';
+    for (let i = 0; i < 4; i++) {
+      const a0 = (Math.PI * 2 * i) / 4 - Math.PI / 2;
+      const a1 = (Math.PI * 2 * (i + 1)) / 4 - Math.PI / 2;
+      const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      const fill = i === 0 ? color : '#243553';
+      paths += `<path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${fill}" stroke="#0b1220" stroke-width="1.5"/>`;
+    }
+    parts.push(`<svg width="124" height="124" viewBox="0 0 124 124">${paths}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#3b5480" stroke-width="2"/></svg>`);
+  }
+  return parts.join('');
+}
+
+function buildCake() {
+  const c = cur();
+  const wrapEl = document.createElement('div');
+  wrapEl.className = 'stage';
+
+  const ck = document.createElement('div');
+  ck.className = 'cakes';
+  ck.innerHTML = cakeSVG(c.color) ;
+  ck.querySelectorAll('.cake, svg').forEach(() => {});
+  // 加上說明
+  const label = document.createElement('div');
+  label.className = 'cake';
+  label.innerHTML = '<span>3 個一樣大的蛋糕，每個切成 4 等份</span>';
+  ck.appendChild(label);
+  wrapEl.appendChild(ck);
+
+  const opts = document.createElement('div');
+  opts.className = 'options';
+  opts.setAttribute('role', 'radiogroup');
+  opts.setAttribute('aria-label', '選項，可用方向鍵或數字鍵 1 到 4 選擇，Enter 確認');
+  c.options.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.textContent = o;
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', 'false');
+    b.setAttribute('aria-label', `選項 ${i + 1}：${o}`);
+    b.tabIndex = i === 0 ? 0 : -1;
+    const pick = () => {
+      $$('.opt').forEach(x => {
+        x.dataset.sel = '0';
+        x.setAttribute('aria-checked', 'false');
+        x.tabIndex = -1;
+      });
+      b.dataset.sel = '1';
+      b.setAttribute('aria-checked', 'true');
+      b.tabIndex = 0;
+      state.picked = o;
+      showFeedback(false, `已選「${o}」，按 Enter 或「確認我的答案」看看對不對。`);
+    };
+    b.onclick = pick;
+    b.onkeydown = e => {
+      const list = $$('.opt');
+      const k = e.key;
+      if (k === ' ' || k === 'Spacebar') { e.preventDefault(); pick(); }
+      else if (k === 'ArrowRight' || k === 'ArrowDown') {
+        e.preventDefault();
+        const n = list[(list.indexOf(b) + 1) % list.length]; n.focus();
+      } else if (k === 'ArrowLeft' || k === 'ArrowUp') {
+        e.preventDefault();
+        const n = list[(list.indexOf(b) - 1 + list.length) % list.length]; n.focus();
+      } else if (k === 'Enter') { e.preventDefault(); checkAnswer(); }
+    };
+    opts.appendChild(b);
+  });
+  wrapEl.appendChild(opts);
+  return wrapEl;
+}
+
+/* ── 案件 3：操場 ── */
+function buildTrack() {
+  const c = cur();
+  const wrapEl = document.createElement('div');
+  wrapEl.className = 'stage';
+
+  const box = document.createElement('div');
+  box.className = 'askbox';
+  box.innerHTML = `
+    <div class="q">🟦 長方形操場：長 100 公尺、寬 60 公尺</div>
+    <svg width="100%" height="150" viewBox="0 0 420 150" style="max-width:420px;display:block;margin:10px auto">
+      <rect x="60" y="25" width="300" height="100" rx="8" fill="rgba(34,211,238,.1)" stroke="#22d3ee" stroke-width="2.5"/>
+      <text x="210" y="18" fill="#8ea4c9" font-size="13" text-anchor="middle">長 100 m</text>
+      <text x="30" y="80" fill="#8ea4c9" font-size="13" text-anchor="middle" transform="rotate(-90 30 80)">寬 60 m</text>
+    </svg>`;
+  wrapEl.appendChild(box);
+  return wrapEl;
+}
+
+/* ── 通用情境卡（沒有互動道具的案件） ── */
+function buildCard(c) {
+  const wrapEl = document.createElement('div');
+  wrapEl.className = 'stage';
+  const box = document.createElement('div');
+  box.className = 'card-scene';
+  box.innerHTML = `
+    <div class="cs-emoji">${c.emoji}</div>
+    <div class="cs-concept">${c.concept}</div>
+    <div class="cs-line">先讀懂情境，再動手算。</div>`;
+  wrapEl.appendChild(box);
+  return wrapEl;
+}
+
+function buildStepBox(step) {  const box = document.createElement('div');
+  box.className = 'askbox';
+  box.id = 'stepBox';
+  box.innerHTML = `
+    <div class="q">第 ${state.stepIdx + 1} 步：${step.ask}</div>
+    <div class="askrow">
+      <input id="ansInput" inputmode="decimal" placeholder="輸入數字" autocomplete="off">
+      <span class="unit">${step.unit}</span>
+      <button class="btn primary" id="checkBtn">檢查</button>
+    </div>`;
+  setTimeout(() => {
+    const inp = $('#ansInput');
+    if (inp) { inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') checkTrack(); }; }
+    const b = $('#checkBtn');
+    if (b) b.onclick = checkTrack;
+  }, 0);
+  return box;
+}
+
+function buildAskBox(c) {
+  const isChoice = !!c.options;
+  const box = document.createElement('div');
+  box.className = 'askbox';
+  box.innerHTML = `
+    <div class="q">${c.ask}</div>
+    <div class="askrow">
+      ${isChoice ? '' : '<input id="ansInput" inputmode="decimal" placeholder="輸入數字" autocomplete="off">'}
+      <span class="unit">${c.unit || ''}</span>
+      <button class="btn primary" id="checkBtn">${isChoice ? '確認我的答案' : '檢查'}</button>
+    </div>`;
+  setTimeout(() => {
+    const inp = $('#ansInput');
+    if (inp) { inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') checkAnswer(); }; }
+    const b = $('#checkBtn');
+    if (b) b.onclick = checkAnswer;
+  }, 0);
+  return box;
+}
+
+/* ── 檢查（選擇題／輸入數字） ── */
+function checkAnswer() {
+  const c = cur();
+
+  // 選擇題
+  if (c.options) {
+    if (!state.picked) {
+      showFeedback(false, '先點一個你認為正確的選項，再按檢查。');
+      return;
+    }
+    const mine = state.picked;
+    const opts = $$('.opt');
+    if (mine === c.answer) {
+      opts.forEach(o => { if (o.textContent === mine) o.dataset.ok = '1'; });
+      return solveCase(c);
+    }
+    state.attempts++;
+    opts.forEach(o => { if (o.textContent === mine) o.dataset.bad = '1'; });
+    const why = c.diagnose(mine);
+    showFeedback(false, why);
+    const nx = hintNext(c);
+  aiSay(why + (nx ? '  線索：' + nx : ''), 'ai');
+    renderNotebook();
+    return;
+  }
+
+  // 輸入數字
+  const raw = $('#ansInput').value.trim();
+  if (raw === '') { shake(); showFeedback(false, '先輸入你算出來的數字，再按檢查。'); return; }
+  const mine = Math.round(parseFloat(raw) * 100) / 100;
+  if (isNaN(mine)) { shake(); showFeedback(false, '請輸入數字，例如 35 或 0.25。'); return; }
+  if (c.items && state.cart.size < c.items.length) {
+    showFeedback(false, '購物車裡還沒買齊——先把三樣東西都點進購物車。');
+    return;
+  }
+  if (mine === c.answer) return solveCase(c);
+  state.attempts++;
+  const total = c.items ? c.items.reduce((s, i) => s + i.price, 0) : 0;
+  const why = c.diagnose(mine, { total });
+  showFeedback(false, why);
+  const nx = hintNext(c);
+  aiSay(why + (nx ? '  線索：' + nx : ''), 'ai');
+  renderNotebook();
+}
+
+/* ── 檢查（案件 3 逐步） ── */
+function checkTrack() {
+  const c = cur();
+  const step = c.steps[state.stepIdx];
+  const raw = $('#ansInput').value.trim();
+  if (raw === '') { shake(); showFeedback(false, '先輸入你算出來的數字，再按檢查。'); return; }
+  const mine = parseFloat(raw);
+  if (Math.abs(mine - step.answer) < 1e-6) {
+    state.stepIdx++;
+    if (state.stepIdx >= c.steps.length) {
+      return solveCase(c);
+    }
+    aiSay(`第 ${state.stepIdx} 題正確。下一步：${c.steps[state.stepIdx].ask}`);
+    const old = $('#stepBox');
+    const nb = buildStepBox(c.steps[state.stepIdx]);
+    old.replaceWith(nb);
+    $('#feedback').className = 'feedback';
+    return;
+  }
+  state.attempts++;
+  showFeedback(false, step.hint || '再檢查一次算式。');
+  aiSay(step.hint || '再檢查一次算式。', 'ai');
+  renderNotebook();
+}
+
+function shake() {
+  const inp = $('#ansInput');
+  if (!inp) return;
+  inp.style.borderColor = '#ff6b81';
+  setTimeout(() => { inp.style.borderColor = ''; }, 700);
+}
+
+function hintNext(c) {
+  if (state.hintsUsed >= c.hints.length) return null;
+  const h = c.hints[state.hintsUsed];
+  state.hintsUsed++;
+  return h;
+}
+
+/* ── 提示按鈕 ── */
+function useHint() {
+  const c = cur();
+  const h = hintNext(c);
+  if (!h) {
+    aiSay('線索已經全部給完了。回頭再讀一次題目，先問自己兩件事：題目要我求什麼？我手上已經有哪些數字？');
+    return;
+  }
+  aiSay('線索 ' + state.hintsUsed + '／' + c.hints.length + '：' + h);
+  renderNotebook();
+}
+
+/* ── 回饋 ── */
+function showFeedback(ok, text) {
+  const box = $('#feedback');
+  box.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+  box.innerHTML = (ok ? '✅ ' : '💡 ') + text;
+}
+
+/* ── 破案 ── */
+function solveCase(c) {
+  const secs = Math.round((Date.now() - state.startedAt) / 1000);
+  state.solved[c.id] = {
+    attempts: state.attempts,
+    hints: state.hintsUsed,
+    seconds: secs
+  };
+  save();
+  renderCases();
+  showFeedback(true, '案件破解！');
+  const box = $('#solved');
+  box.className = 'solved show';
+  box.innerHTML = `
+    <h3>🎉 破案！${c.name}</h3>
+    <p>${AGENT.solved[Math.floor(Math.random() * AGENT.solved.length)]}
+    你用了 ${state.attempts} 次嘗試、${state.hintsUsed} 條線索，花 ${secs} 秒。</p>
+    <p style="margin-top:8px">偵探筆記已更新——這個概念：<b>${c.concept}</b>。</p>
+    <div class="next"><button class="btn ghost" id="nextCase">下一案 →</button></div>`;
+  $('#nextCase').onclick = () => {
+    const i = CASES.findIndex(x => x.id === c.id);
+    const nxt = CASES[(i + 1) % CASES.length];
+    switchCase(nxt.id);
+  };
+  const remain = CASES.filter(x => !state.solved[x.id]);
+  aiSay(remain.length
+    ? `破案了。還有 ${remain.length} 個案件等你——下一個可以試「${remain[0].name}」。`
+    : '六個案件全部破完了。你已經是傳奇偵探。');
+  renderNotebook();
+}
+
+/* ── 偵探筆記 ── */
+function renderNotebook() {
+  const nb = $('#notebook');
+  const done = solvedCount();
+  const r = rank();
+  const rows = CASES.map(c => {
+    const s = state.solved[c.id];
+    const v = s ? `✔ ${s.attempts} 次` : '—';
+    return `<div class="nbrow"><span>${c.tab}</span><span class="v">${v}</span></div>`;
+  }).join('');
+  const weaks = CASES
+    .filter(c => state.solved[c.id] && state.solved[c.id].attempts > 1)
+    .sort((a, b) => state.solved[b.id].attempts - state.solved[a.id].attempts)
+    .slice(0, 3);
+  const weak = weaks.map(c =>
+    `<span class="tag weak">${c.concept} ${state.solved[c.id].attempts} 次</span>`).join('');
+  nb.innerHTML = `
+    <b>偵探筆記</b>
+    <div class="nbrow"><span>破案數</span><span class="v">${done} / ${CASES.length}</span></div>
+    <div class="nbrow"><span>等級</span><span class="v">${r.emoji} ${r.name}</span></div>
+    ${rows}
+    ${weak ? `<div class="nbtitle">需要再練</div><div class="tags">${weak}</div>` : ''}
+    <button class="btn ghost" id="copyLog" style="margin-top:10px;width:100%;font-size:12px;padding:7px">📋 複製學習紀錄</button>`;
+  const cl = $('#copyLog');
+  if (cl) cl.onclick = copyLog;
+}
+
+function copyLog() {
+  const lines = CASES.map(c => {
+    const s = state.solved[c.id];
+    return `${c.tab}${s ? `：破案（${s.attempts} 次嘗試、${s.hints} 條線索、${s.seconds} 秒）` : '：未完成'}`;
+  });
+  const text = `【數學偵探事務所｜學習紀錄】\n破案 ${solvedCount()} / ${CASES.length}，等級 ${rank().name}\n` + lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => aiSay('學習紀錄已複製，可以貼給老師或家長。'),
+      () => aiSay('複製失敗——請手動選取畫面上的紀錄。')
+    );
+  } else {
+    aiSay('這個瀏覽器不支援自動複製，請手動選取。');
+  }
+}
+
+/* ── 初始化 ── */
+function init() {
+  load();
+  renderCases();
+  renderNotebook();
+  aiSay(AGENT.intro);
+  renderScene();
+  state.startedAt = Date.now();
+  $('#hintBtn').onclick = useHint;
+  bindKeyboard();
+}
+
+/* ── 鍵盤：1-9 選項、Enter 檢查、Esc 收合 ── */
+function bindKeyboard() {
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const opts = $$('.opt');
+    if (!opts.length) return;
+    if (/^[1-9]$/.test(e.key)) {
+      const i = Number(e.key) - 1;
+      if (i < opts.length) { e.preventDefault(); opts[i].focus(); opts[i].click(); }
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
